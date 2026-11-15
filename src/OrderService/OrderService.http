@@ -1,0 +1,5 @@
+@OrderService_HostAddress = http://localhost:5272
+
+POST {{OrderService_HostAddress}}/orders
+
+###

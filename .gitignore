@@ -1,0 +1,30 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# IDE and editor files
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test and coverage outputs
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
