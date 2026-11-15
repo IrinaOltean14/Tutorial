@@ -20,8 +20,12 @@ Start RabbitMQ from the solution root:
 docker compose up -d
 ```
 
-The management dashboard is at <http://localhost:15672> (`guest` / `guest`).
+The management dashboard is at <http://localhost:15673> (`guest` / `guest`).
 These default credentials are for this local tutorial only.
+AMQP is exposed on host port `5673` and forwarded to RabbitMQ's container port
+`5672` to avoid conflicts with a locally running broker. The dashboard is also
+mapped to a separate host port, `15673`, and Compose assigns this container a
+project-specific name.
 
 In one terminal, start the consumer:
 
@@ -43,7 +47,3 @@ curl -X POST http://localhost:5272/orders
 
 The API responds after publishing, while the worker logs the two retry failures
 and then successful processing.
-
-RabbitMQ connection settings can be overridden with the standard .NET
-configuration environment variables, for example `RabbitMq__Host`,
-`RabbitMq__Username`, and `RabbitMq__Password`.

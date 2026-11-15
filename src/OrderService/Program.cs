@@ -7,9 +7,16 @@ builder.Services.AddMassTransit(x =>
 {
     x.UsingRabbitMq((_, cfg) =>
     {
+        var hostUri = new UriBuilder(
+            "rabbitmq",
+            builder.Configuration["RabbitMq:Host"] ?? "localhost")
+        {
+            Port = builder.Configuration.GetValue("RabbitMq:Port", 5673),
+            Path = builder.Configuration["RabbitMq:VirtualHost"] ?? "/"
+        }.Uri;
+
         cfg.Host(
-            builder.Configuration["RabbitMq:Host"] ?? "localhost",
-            builder.Configuration["RabbitMq:VirtualHost"] ?? "/",
+            hostUri,
             host =>
             {
                 host.Username(builder.Configuration["RabbitMq:Username"] ?? "guest");
