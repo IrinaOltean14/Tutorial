@@ -1,7 +1,7 @@
 # Event-driven orders with .NET 8 and RabbitMQ
 
 This solution demonstrates asynchronous order-event publishing with MassTransit.
-`OrderService` publishes an immutable `OrderCreated` event, and `InventoryService`
+`OrderService` publishes an `OrderCreated` event, and `InventoryService`
 consumes it from a RabbitMQ queue. The consumer deliberately fails twice; MassTransit
 retries twice at three-second intervals and the third processing attempt succeeds.
 Messages that still fail after retries are moved to MassTransit's generated `_error`
